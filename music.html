@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MusicVibe</title>
+    <link rel="stylesheet" href="music.css" />
+</head>
+<body>
+    <header class="navbar">
+        <h1 class="logo">MusicVibe</h1>
+        <div class="menu-icon">☰</div>
+        <ul class="nav-links">
+            <li><a href="#artists">Artists</a></li>
+            <li><a href="#genres">Genres</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </header>
+
+    <section class="hero">
+        <h2>Feel The Beat</h2>
+        <p>Your gateway to the world of music.</p>
+        <a href="#artists" class="btn">Explore Artists</a>
+    </section>
+
+    <section id="artists" class="section">
+        <h2>Featured Artists</h2>
+        <div class="grid">
+            <div class="music-card"><img src="artist1.jpg" alt="Artist 1"><h3>Artist One</h3></div>
+            <div class="music-card"><img src="artist2.jpg" alt="Artist 2"><h3>Artist Two</h3></div>
+            <div class="music-card"><img src="artist3.jpg" alt="Artist 3"><h3>Artist Three</h3></div>
+        </div>
+    </section>
+
+    <section id="genres" class="section dark">
+        <h2>Popular Genres</h2>
+        <div class="grid">
+            <div class="genre">Pop</div>
+            <div class="genre">Rock</div>
+            <div class="genre">Hip-hop</div>
+            <div class="genre">EDM</div>
+        </div>
+    </section>
+
+    <section id="events" class="section">
+        <h2>Upcoming Event</h2>
+        <div class="event-box">
+            <h3>New Year Music Festival</h3>
+            <p id="countdown">Loading...</p>
+        </div>
+    </section>
+
+    <section id="contact" class="section dark">
+        <h2>Contact Us</h2>
+        <form class="contact-form">
+            <input type="text" id="name" placeholder="Your Name" />
+            <input type="email" id="email" placeholder="Your Email" />
+            <textarea id="message" placeholder="Your Message"></textarea>
+            <button type="button" id="sendBtn">Send</button>
+        </form>
+    </section>
+
+    <script>
+        // Mobile Menu
+        const menuBtn = document.querySelector('.menu-icon');
+        const navLinks = document.querySelector('.nav-links');
+        menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+        // Countdown Timer
+        const eventDate = new Date("2025-01-01").getTime();
+        const countdown = document.getElementById("countdown");
+        setInterval(() => {
+            const now = new Date().getTime();
+            let diff = eventDate - now;
+            if (diff < 0) return countdown.innerHTML = "Event Started!";
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            countdown.innerHTML = days + " days left";
+        }, 1000);
+
+        // Simple Form Validation
+        document.getElementById("sendBtn").onclick = () => {
+            if (!document.getElementById("name").value.trim()) alert("Name is required");
+            else if (!document.getElementById("email").value.trim()) alert("Email is required");
+            else alert("Message sent!");
+        }
+    </script>
+</body>
+</html>
